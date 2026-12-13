@@ -27,7 +27,7 @@
         fel2: 'Städerna i Indusdalen, till exempel Mohenjo-daro, hade raka gator och avlopp.' },
       { q: 'Tusentals lersoldater vaktar en kejsares grav. Vilket land?', bil: 'arme',
         alt: ['Kina', 'Grekland', 'Egypten'], svar: 0,
-        bra: 'Rätt! Terrakottaarmén i Kina bevarar Qin Shi Huangdis grav.',
+        bra: 'Rätt! Terrakottaarmén i Kina vaktar Qin Shi Huangdis grav.',
         fel2: 'Terrakottaarmén står i Kina, vid kejsare Qin Shi Huangdis grav.' },
       { q: 'Ett marmortempel med tjocka pelare står på en borgklippa i Aten. Vilken kultur?', bil: 'partenon',
         alt: ['Grekland', 'Indusdalen', 'Maya'], svar: 0,

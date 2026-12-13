@@ -318,8 +318,9 @@ function ritaMonument(w, h) {
   /* pyramid under bygge: trappa uppåt */
   const cx = w * 0.46, bas = h * 0.70, bw = Math.min(w * 0.34, 320);
   ctx.fillStyle = '#CBB078';
+  /* k = 1 is the bottom layer: widest at the bottom (it was drawn upside down) */
   for (let k = 5; k >= 1; k -= 1) {
-    const b = bw * (k / 6), bh = h * 0.075;
+    const b = bw * ((6 - k) / 5), bh = h * 0.075;
     ctx.fillRect(cx - b / 2, bas - k * bh, b, bh);
   }
   /* byggfrepp på toppen */
@@ -495,10 +496,13 @@ function ritaKalender(w, h) {
   ctx.fillStyle = VIT; ctx.fill(); ctx.strokeStyle = STEN2; ctx.stroke();
   /* text vid de två gula bitarna */
   ctx.fillStyle = INK;
-  ctx.font = '700 ' + Math.round(Math.min(r * 0.22, 22)) + 'px system-ui, sans-serif';
+  /* the names sit in their own gold slices (they were drawn at the top, by January) */
+  ctx.font = '700 ' + Math.round(Math.max(11, Math.min(r * 0.14, 20))) + 'px system-ui, sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText('juli', cx + r * 0.20, cy - r * 0.95);
-  ctx.fillText('augusti', cx + r * 0.75, cy - r * 0.72);
+  [[6, 'juli'], [7, 'augusti']].forEach(function (m) {
+    const a = -Math.PI / 2 + m[0] * Math.PI / 6 + Math.PI / 12, rr = r * 0.66;
+    ctx.fillText(m[1], cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+  });
 }
 
 function ritaFackla(w, h) {
@@ -599,9 +603,12 @@ function startaNiva(nr, tyst) {
   skicka('level', nr + 1);
   $('#nivaKnapp').textContent = niva().namn;
   $('#ruta').hidden = true;
+  /* a level played again counts from zero, so the total never passes 15 */
+  S.stjarnor[nr] = 0;
   $('#stjarnText').textContent = S.stjarnor[nr];
   startaBild(true);
-  if (!tyst) tala(niva().intro);
+  /* the level's intro, then its first question (which was never read) */
+  if (!tyst) { tala(niva().intro); tala(D.fraga(uppgift())); }
 }
 
 function tryck(a, b) {
@@ -674,9 +681,9 @@ function starta() {
   $('#startskarm').hidden = true;
   $('#hud').hidden = false;
   $('#spel').hidden = false;
+  tala(D.FRASER.start);
   startaNiva(0);
   layout();
-  tala(D.FRASER.start);
   skicka('round_start');
 }
 

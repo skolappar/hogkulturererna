@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="skolappar:kotten" content="top-left">
-<meta name="skolappar:version" content="4">
+<meta name="skolappar:version" content="5">
 <meta name="skolappar:updated" content="2026-12-13">
 <title>Högkulturerna – bygg världens första stadsfolk</title>
 <meta name="description" content="15 uppdrag om framväxten av högkulturer – Egypten, Mesopotamien, Indusdalen, Kina och Grekland – och antikens arv i vår tid. Historia åk 7–9.">
@@ -32,10 +32,13 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
 
 #startskarm {
   position: fixed; inset: 0; z-index: 40; background: var(--papper);
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: flex-start; justify-content: center;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
   padding: 24px calc(16px + env(safe-area-inset-right)) 24px calc(96px + env(safe-area-inset-left));
 }
-.startinre { max-width: 680px; text-align: center; }
+/* margin:auto centres when there is room and scrolls from the top when there is not
+   (centring with align-items cut the title and Spela off at the top on a phone) */
+.startinre { max-width: 680px; text-align: center; margin: auto 0; }
 #startkotte svg { width: 96px; height: 96px; }
 .startinre h1 { font-size: 27px; font-weight: 770; margin: 6px 0 10px; }
 .startsub { color: var(--sub); font-size: 16.5px; margin: 0 0 20px; }
@@ -154,7 +157,7 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
       <p>Fakta är stamuppgifter om forntidens högkulturer och antiken, kontrollerade mot Nationalencyklopedins uppslagsord (Egypten, Mesopotamien, Mohenjo-daro, Qin Shihuangdi, olympiska spelen) och Skolverket, Lgr22. Frågor, ledtrådar och facit läses upp med förinspelad röst och står också skrivna, så appen fungerar med ljudet avstängt. Röst: OmniVoice (k2-fsa, CC BY-NC). Inga konton, ingen reklam, inga länkar ut, inga uppgifter om barn.</p>
       <p class="skolappar-lank"><a href="https://www.skolappar.org/app/hogkulturererna" target="_top">Mer om appen på Skolappar</a></p>
     </div>
-    <p class="version">Version 4 · uppdaterad 2026-12-13</p>
+    <p class="version">Version 5 · uppdaterad 2026-12-13</p>
   </div>
 </div>
 <div id="hud" hidden>
